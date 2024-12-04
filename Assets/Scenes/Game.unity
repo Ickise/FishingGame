@@ -190,6 +190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swingSpeed: 100
   maxSwingAmount: 100
+  yOffsetAttach: -1
 --- !u!212 &150362280
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -409,7 +410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 519420031}
   hookTransform: {fileID: 1780406736}
-  offset: 3
+  yPositionOffset: 3
 --- !u!1 &522405701
 GameObject:
   m_ObjectHideFlags: 0
@@ -604,6 +605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swingSpeed: 100
   maxSwingAmount: 100
+  yOffsetAttach: -1
 --- !u!212 &1641341130
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1043,6 +1045,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swingSpeed: 100
   maxSwingAmount: 100
+  yOffsetAttach: -1
 --- !u!212 &1960621330
 SpriteRenderer:
   m_ObjectHideFlags: 0

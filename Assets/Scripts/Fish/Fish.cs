@@ -4,7 +4,7 @@ public class Fish : MonoBehaviour
 {
     [SerializeField] private float swingSpeed = 50f;
     [SerializeField] private float maxSwingAmount = 100f;
-    [SerializeField] private float yOffsetAttach = -0.5f;
+    [SerializeField] private float yOffsetAttach = -1f;
 
     private bool isCaught;
 
