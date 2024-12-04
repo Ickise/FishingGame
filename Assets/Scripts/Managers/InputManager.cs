@@ -6,11 +6,9 @@ public class InputManager : MonoBehaviour
 {
     public static InputManager instance;
 
-    public bool launchGame { get; set; }
+    public Vector3 worldPosition { get; set; }
 
     [SerializeField] private Camera mainCamera;
-
-    public Vector3 worldPosition { get; set; }
 
     [SerializeField] private UnityEvent onClick;
 
@@ -33,8 +31,10 @@ public class InputManager : MonoBehaviour
 
     public void LaunchFishingRod(InputAction.CallbackContext context)
     {
-        onClick.Invoke();
-        onClick.RemoveAllListeners();
+        if (context.started)
+        {
+            onClick.Invoke();
+        }
     }
 
     public void MousePosition(InputAction.CallbackContext context)
