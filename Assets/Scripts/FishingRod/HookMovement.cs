@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class HookMovement : MonoBehaviour
 {
+    public bool isTranslating;
+
     [SerializeField] private float minXArea = -8f;
     [SerializeField] private float maxXArea = 8f;
     [SerializeField] private float fallSpeed = 50f;
@@ -18,7 +20,6 @@ public class HookMovement : MonoBehaviour
     private float lastXPosition;
 
     private bool isDescending = true;
-    private bool isTranslating;
 
     private Vector3 velocity;
 

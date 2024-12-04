@@ -738,6 +738,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2d82b4a2826d1e48863fd745bf2995c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTranslating: 0
   minXArea: -8
   maxXArea: 8
   fallSpeed: 50
@@ -802,6 +803,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fishes: []
+  _hookMovement: {fileID: 1780406735}
 --- !u!58 &1780406739
 CircleCollider2D:
   m_ObjectHideFlags: 0
