@@ -11,16 +11,27 @@ public class HookMovement : MonoBehaviour
 
     [SerializeField] private int maxDepth = -5;
 
-    private Vector3 velocity;
+    [SerializeField] private HookDetection _hookDetection;
+   
+    private float currentSpeed = 50f;
+    private float transitionTimer;
+    private float lastXPosition;
 
     private bool isDescending = true;
     private bool isTranslating;
 
-    private float transitionTimer;
-    private float currentSpeed = 50f;
+    private Vector3 velocity;
+
+    private Vector3 currentPosition;
+    
+    private void Start()
+    {
+        currentPosition = transform.position;
+    }
 
     private void Update()
     {
+        currentPosition = transform.position;
         HookFollowMouseMovement();
         LimitArea();
     }
@@ -28,7 +39,8 @@ public class HookMovement : MonoBehaviour
     private void LimitArea()
     {
         float clampedX = Mathf.Clamp(transform.position.x, minXArea, maxXArea);
-        transform.position = new Vector3(clampedX, transform.position.y, transform.position.z);
+        currentPosition = new Vector3(clampedX, currentPosition.y, currentPosition.z);
+        transform.position = currentPosition;
     }
 
     private void HookFollowMouseMovement()
@@ -54,15 +66,17 @@ public class HookMovement : MonoBehaviour
 
         Vector3 targetPosition = isDescending
             ? new Vector3(InputManager.instance.worldPosition.x,
-                transform.position.y - currentSpeed * Time.deltaTime, 0)
+                currentPosition.y - currentSpeed * Time.deltaTime, 0)
             : new Vector3(InputManager.instance.worldPosition.x,
-                transform.position.y + currentSpeed * Time.deltaTime, 0);
+                currentPosition.y + currentSpeed * Time.deltaTime, 0);
 
-        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, smoothTime);
+        currentPosition = Vector3.SmoothDamp(currentPosition, targetPosition, ref velocity, smoothTime);
+        
+        transform.position = currentPosition;
     }
 
     private bool IsToDeep()
     {
-        return transform.position.y <= maxDepth;
+        return  currentPosition.y <= maxDepth;
     }
 }

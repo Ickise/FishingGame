@@ -6,6 +6,8 @@ public class CameraMovement : MonoBehaviour
 
     [SerializeField] private Transform hookTransform;
 
+    [SerializeField] private float yPositionOffset = 3f;
+
     private void Update()
     {
         CameraFollowHookMovement();
@@ -13,7 +15,8 @@ public class CameraMovement : MonoBehaviour
 
     private void CameraFollowHookMovement()
     {
-        mainCamera.transform.position = new Vector3(mainCamera.transform.position.x, hookTransform.position.y,
+        mainCamera.transform.position = new Vector3(mainCamera.transform.position.x,
+            hookTransform.position.y - yPositionOffset,
             mainCamera.transform.position.z);
     }
 }
