@@ -2,22 +2,12 @@ using UnityEngine;
 
 public class HookMovement : MonoBehaviour
 {
-    [SerializeField] private float minXArea;
-    [SerializeField] private float maxXArea;
-
+    [SerializeField] private float minXArea = -8f;
+    [SerializeField] private float maxXArea = 8f;
     [SerializeField] private float fallSpeed = 50f;
-    [SerializeField] private float smoothTime = 0.2f;
-
-    [SerializeField] private Rigidbody2D hookRigidbody;
+    [SerializeField] private float smoothTime = 0.1f;
 
     private Vector3 velocity;
-
-    private Transform hookTransform;
-
-    private void Awake()
-    {
-        hookTransform = transform;
-    }
 
     private void Update()
     {

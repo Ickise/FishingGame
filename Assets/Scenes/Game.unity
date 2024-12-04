@@ -356,7 +356,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 979ca6448aeaf2a4f95bb02664f88bec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainCamera: {fileID: 519420031}
+  hookTransform: {fileID: 1780406736}
+  smoothSpeed: 0.2
 --- !u!1 &522405701
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,7 +617,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1780406735
 MonoBehaviour:
   m_ObjectHideFlags: 0

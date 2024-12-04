@@ -4,11 +4,16 @@ public class CameraMovement : MonoBehaviour
 {
     [SerializeField] private Camera mainCamera;
 
-    private float time;
+    [SerializeField] private Transform hookTransform;
 
     private void Update()
     {
-        time += Time.deltaTime * 0.5f;
-        mainCamera.transform.position = new Vector3(mainCamera.transform.position.x,    mainCamera.transform.position.y - time, mainCamera.transform.position.z);
+        CameraFollowHookMovement();
+    }
+
+    private void CameraFollowHookMovement()
+    {
+        mainCamera.transform.position = new Vector3(mainCamera.transform.position.x, hookTransform.position.y,
+            mainCamera.transform.position.z);
     }
 }
