@@ -17,6 +17,7 @@ public class HookMovement : MonoBehaviour, ISubscribers
 
     private bool isDescending = true;
     private bool isTranslating;
+    private bool hasLaunched;
 
     private Vector3 velocity;
     private Vector3 currentPosition;
@@ -41,6 +42,11 @@ public class HookMovement : MonoBehaviour, ISubscribers
         currentPosition = transform.position;
         HookFollowMouseMovement();
         LimitArea();
+
+        if (IsOnSurface() && !hasLaunched)
+        {
+            EventManager.instance.NotifySubscribers(EventManager.EventActions.LaunchFish);
+        }
     }
 
     private void LimitArea()
@@ -87,11 +93,20 @@ public class HookMovement : MonoBehaviour, ISubscribers
         return  currentPosition.y <= maxDepth;
     }
 
+    private bool IsOnSurface()
+    {
+        return currentPosition.y >= 0;
+    }
+
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
         if (eventActions == EventManager.EventActions.CaughtFish)
         {
             isTranslating = true;
+        }
+        if (eventActions == EventManager.EventActions.LaunchFish)
+        {
+            hasLaunched = true;
         }
     }
 }

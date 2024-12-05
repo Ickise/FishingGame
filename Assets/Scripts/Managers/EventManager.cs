@@ -9,6 +9,7 @@ public class EventManager : MonoBehaviour
     public enum EventActions
     {
         CaughtFish,
+        LaunchFish,
     }
 
     private List<ISubscribers> subscribers;

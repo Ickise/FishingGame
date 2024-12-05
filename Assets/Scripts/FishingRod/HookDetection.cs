@@ -4,7 +4,7 @@ using UnityEngine;
 public class HookDetection : MonoBehaviour, ISubscribers
 {
     [SerializeField] private List<Fish> fishes;
-
+    
     private Fish fish;
     
     private void OnEnable()
@@ -16,7 +16,7 @@ public class HookDetection : MonoBehaviour, ISubscribers
     {
         EventManager.instance.Detach(this);
     }
-
+    
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.GetComponent<Fish>() != null)
@@ -32,6 +32,11 @@ public class HookDetection : MonoBehaviour, ISubscribers
         {
             fishes.Add(fish);
             fish.AttachToHook(transform);
+        }
+        
+        if (eventActions == EventManager.EventActions.LaunchFish)
+        {
+            fishes.Clear();
         }
     }
 }
