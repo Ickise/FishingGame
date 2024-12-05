@@ -2,23 +2,17 @@ using UnityEngine;
 
 public class Fish : MonoBehaviour, ISubscribers
 {
-    [Header("Animation Settings")] [SerializeField]
-    private float swingSpeed = 50f;
-
+    [Header("Animation Settings")] [SerializeField] private float swingSpeed = 50f;
     [SerializeField] private float yOffsetAttach = -0.1f;
     [SerializeField] private float maxSwingAmount = 100f;
 
-    [Header("Movement Settings")] [SerializeField]
-    private float smoothTime = 0.1f;
-
+    [Header("Movement Settings")] [SerializeField] private float smoothTime = 0.1f;
     [SerializeField] private float minXArea = -8f;
     [SerializeField] private float maxXArea = 8f;
     [SerializeField] private float minYArea = 0f;
     [SerializeField] private float maxYArea = 5f;
 
-    [Header("Launch Settings")] [SerializeField]
-    private float launchForce = 20f;
-
+    [Header("Launch Settings")] [SerializeField] private float launchForce = 20f;
     [SerializeField] private float torqueForce = 300f;
     [SerializeField] private float burstForceVariation = 0.2f;
 
@@ -45,6 +39,11 @@ public class Fish : MonoBehaviour, ISubscribers
     }
 
     private void Start()
+    {
+       Initialize();
+    }
+
+    private void Initialize()
     {
         defaultRotationZ = transform.rotation.eulerAngles.z;
         previousMousePosition = InputManager.instance.worldPosition;
