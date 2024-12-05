@@ -2,26 +2,30 @@ using UnityEngine;
 
 public class HookMovement : MonoBehaviour, ISubscribers
 {
-    [SerializeField] private float minXArea = -8f;
-    [SerializeField] private float maxXArea = 8f;
-    [SerializeField] private float fallSpeed = 50f;
-    [SerializeField] private float smoothTime = 0.1f;
-    [SerializeField] private float transitionFallSpeed = 10f;
-    [SerializeField] private float transitionDuration = 0.5f;
+    [Header("Movement Settings")] [SerializeField]
+    private float minXPosition = -8f;
 
+    [SerializeField] private float maxXPosition = 8f;
+    [SerializeField] private float descendSpeed = 50f;
+    [SerializeField] private float ascendSpeed = 10f;
+    [SerializeField] private float smoothTime = 0.1f;
+    [SerializeField] private float transitionDuration = 0.5f;
+    [SerializeField] private float surfaceValue = 0f;
     [SerializeField] private int maxDepth = -5;
 
-    private float currentSpeed = 50f;
-    private float transitionTimer;
-    private float lastXPosition;
-
-    private bool isDescending = true;
-    private bool isTranslating;
-    private bool hasLaunched;
-
     private Vector3 velocity;
+    private float currentSpeed;
+    private float transitionTimer = 0f;
+    private bool isDescending = true;
+    private bool isTransitioning = false;
+    private bool hasLaunched = false;
+
     private Vector3 currentPosition;
-    
+
+    private bool IsTooDeep() => currentPosition.y <= maxDepth;
+
+    private bool IsOnSurface() => currentPosition.y >= surfaceValue;
+
     private void OnEnable()
     {
         EventManager.instance.Attach(this);
@@ -31,82 +35,106 @@ public class HookMovement : MonoBehaviour, ISubscribers
     {
         EventManager.instance.Detach(this);
     }
-    
+
     private void Start()
     {
+        Initialize();
+    }
+
+    private void Initialize()
+    {
         currentPosition = transform.position;
+        currentSpeed = descendSpeed;
     }
 
     private void Update()
     {
         currentPosition = transform.position;
-        HookFollowMouseMovement();
-        LimitArea();
 
-        if (IsOnSurface() && !hasLaunched)
+        if (!hasLaunched)
         {
-            EventManager.instance.NotifySubscribers(EventManager.EventActions.LaunchFish);
+            FollowMouse();
+            LimitHorizontalMovement();
+
+            if (IsOnSurface())
+            {
+                TriggerLaunch();
+            }
         }
     }
 
-    private void LimitArea()
+    private void FollowMouse()
     {
-        float clampedX = Mathf.Clamp(transform.position.x, minXArea, maxXArea);
+        if (IsTooDeep() && !isTransitioning)
+        {
+            StartTransition();
+        }
+
+        if (isTransitioning)
+        {
+            HandleTransition();
+        }
+
+        Vector3 targetPosition = new Vector3(
+            InputManager.instance.worldPosition.x,
+            currentPosition.y + (isDescending ? -currentSpeed : currentSpeed) * Time.deltaTime,
+            0
+        );
+
+        currentPosition = Vector3.SmoothDamp(currentPosition, targetPosition, ref velocity, smoothTime);
+        transform.position = currentPosition;
+    }
+
+    private void LimitHorizontalMovement()
+    {
+        float clampedX = Mathf.Clamp(currentPosition.x, minXPosition, maxXPosition);
         currentPosition = new Vector3(clampedX, currentPosition.y, currentPosition.z);
         transform.position = currentPosition;
     }
 
-    private void HookFollowMouseMovement()
+    private void StartTransition()
     {
-        if (IsToDeep() && !isTranslating)
-        {
-            isTranslating = true;
-            transitionTimer = 0f;
-        }
-
-        if (isTranslating)
-        {
-            transitionTimer += Time.deltaTime / transitionDuration;
-            currentSpeed = Mathf.Lerp(fallSpeed, transitionFallSpeed, transitionTimer);
-
-            if (transitionTimer >= 1f)
-            {
-                isTranslating = false;
-                currentSpeed = fallSpeed;
-                isDescending = false;
-            }
-        }
-
-        Vector3 targetPosition = isDescending
-            ? new Vector3(InputManager.instance.worldPosition.x,
-                currentPosition.y - currentSpeed * Time.deltaTime, 0)
-            : new Vector3(InputManager.instance.worldPosition.x,
-                currentPosition.y + currentSpeed * Time.deltaTime, 0);
-
-        currentPosition = Vector3.SmoothDamp(currentPosition, targetPosition, ref velocity, smoothTime);
-        
-        transform.position = currentPosition;
+        isTransitioning = true;
+        transitionTimer = 0f;
     }
 
-    private bool IsToDeep()
+    private void HandleTransition()
     {
-        return  currentPosition.y <= maxDepth;
+        transitionTimer += Time.deltaTime / transitionDuration;
+        currentSpeed = Mathf.Lerp(descendSpeed, ascendSpeed, transitionTimer);
+
+        if (transitionTimer >= 1f)
+        {
+            EndTransition();
+        }
     }
 
-    private bool IsOnSurface()
+    private void EndTransition()
     {
-        return currentPosition.y >= 0;
+        isTransitioning = false;
+        currentSpeed = descendSpeed;
+        isDescending = false;
+    }
+
+    private void TriggerLaunch()
+    {
+        hasLaunched = true;
+        EventManager.instance.NotifySubscribers(EventManager.EventActions.LaunchFish);
+        gameObject.SetActive(false);
     }
 
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
-        if (eventActions == EventManager.EventActions.CaughtFish)
+        switch (eventActions)
         {
-            isTranslating = true;
-        }
-        if (eventActions == EventManager.EventActions.LaunchFish)
-        {
-            hasLaunched = true;
+            case EventManager.EventActions.CaughtFish:
+                isTransitioning = true;
+                break;
+
+            case EventManager.EventActions.LaunchFish:
+                hasLaunched = true;
+                gameObject.SetActive(false);
+                break;
         }
     }
 }
