@@ -1,9 +1,7 @@
 using UnityEngine;
 
-public class HookMovement : MonoBehaviour
+public class HookMovement : MonoBehaviour, ISubscribers
 {
-    public bool isTranslating;
-
     [SerializeField] private float minXArea = -8f;
     [SerializeField] private float maxXArea = 8f;
     [SerializeField] private float fallSpeed = 50f;
@@ -13,16 +11,25 @@ public class HookMovement : MonoBehaviour
 
     [SerializeField] private int maxDepth = -5;
 
-    [SerializeField] private HookDetection _hookDetection;
-   
     private float currentSpeed = 50f;
     private float transitionTimer;
     private float lastXPosition;
 
     private bool isDescending = true;
+    private bool isTranslating;
 
     private Vector3 velocity;
     private Vector3 currentPosition;
+    
+    private void OnEnable()
+    {
+        EventManager.instance.Attach(this);
+    }
+
+    private void OnDisable()
+    {
+        EventManager.instance.Detach(this);
+    }
     
     private void Start()
     {
@@ -78,5 +85,13 @@ public class HookMovement : MonoBehaviour
     private bool IsToDeep()
     {
         return  currentPosition.y <= maxDepth;
+    }
+
+    public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
+    {
+        if (eventActions == EventManager.EventActions.CaughtFish)
+        {
+            isTranslating = true;
+        }
     }
 }

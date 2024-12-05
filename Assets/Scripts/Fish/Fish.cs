@@ -4,11 +4,13 @@ public class Fish : MonoBehaviour
 {
     [SerializeField] private float swingSpeed = 50f;
     [SerializeField] private float maxSwingAmount = 100f;
-    [SerializeField] private float yOffsetAttach = -1f;
+    [SerializeField] private float yOffsetAttach = -0.1f;
     [SerializeField] private float smoothTime = 0.1f;
     [SerializeField] private float minXArea = -8f;
     [SerializeField] private float maxXArea = 8f;
 
+   // [SerializeField] private FishData fishData;
+        
     private bool isCaught;
     private bool isMaxXArea;
 
@@ -44,7 +46,7 @@ public class Fish : MonoBehaviour
     {
         transform.SetParent(hook);
         isCaught = true;
-        transform.localPosition = new Vector3(0, yOffsetAttach, 0);
+        transform.localPosition = new Vector3(0, hook.childCount * yOffsetAttach, 0);
     }
 
     private void ReactToMouseMovement()

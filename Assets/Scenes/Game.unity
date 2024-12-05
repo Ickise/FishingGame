@@ -122,6 +122,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &82491425
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 82491426}
+  - component: {fileID: 82491427}
+  m_Layer: 0
+  m_Name: EventManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &82491426
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82491425}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1743711487}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &82491427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82491425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db19d792f6a48694cadfcd9cdc5ae7a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &150362277
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +234,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swingSpeed: 100
   maxSwingAmount: 100
-  yOffsetAttach: -1
+  yOffsetAttach: -0.1
+  smoothTime: 0.1
+  minXArea: -8
+  maxXArea: 8
+  fishData: {fileID: 0}
 --- !u!212 &150362280
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -605,7 +653,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swingSpeed: 100
   maxSwingAmount: 100
-  yOffsetAttach: -1
+  yOffsetAttach: -0.1
+  smoothTime: 0.1
+  minXArea: -8
+  maxXArea: 8
+  fishData: {fileID: 0}
 --- !u!212 &1641341130
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -704,6 +756,7 @@ Transform:
   m_Children:
   - {fileID: 1786559102}
   - {fileID: 522405702}
+  - {fileID: 82491426}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1780406734
@@ -745,7 +798,7 @@ MonoBehaviour:
   smoothTime: 0.1
   transitionFallSpeed: 10
   transitionDuration: 0.5
-  maxDepth: -5
+  maxDepth: -50
   _hookDetection: {fileID: 1780406738}
 --- !u!4 &1780406736
 Transform:
@@ -1047,7 +1100,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   swingSpeed: 100
   maxSwingAmount: 100
-  yOffsetAttach: -1
+  yOffsetAttach: -0.1
+  smoothTime: 0.1
+  minXArea: -8
+  maxXArea: 8
+  fishData: {fileID: 0}
 --- !u!212 &1960621330
 SpriteRenderer:
   m_ObjectHideFlags: 0
