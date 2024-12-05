@@ -17,8 +17,8 @@ public class HookMovement : MonoBehaviour, ISubscribers
     private float currentSpeed;
     private float transitionTimer = 0f;
     private bool isDescending = true;
-    private bool isTransitioning = false;
-    private bool hasLaunched = false;
+    private bool isTransitioning;
+    private bool hasLaunched;
 
     private Vector3 currentPosition;
 
