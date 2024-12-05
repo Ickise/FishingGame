@@ -21,18 +21,23 @@ public class Fish : MonoBehaviour, ISubscribers
 
     [SerializeField] private float torqueForce = 300f;
     [SerializeField] private float burstForceVariation = 0.2f;
+    [SerializeField] private int numberOfSlice = 0;
 
+    //[SerializeField] private FishData fishData;
+    
     private bool isCaught;
     private bool isLaunched;
     private float currentSpeed = 50f;
     private float direction = 1f;
-
     private float defaultRotationZ;
+    
     private Vector3 previousMousePosition;
     private Vector3 currentPosition;
     private Vector3 velocity;
 
     private Rigidbody2D fishRigidbody2D;
+    
+    private int currentSlices = 0;
 
     private void OnEnable()
     {
@@ -61,7 +66,11 @@ public class Fish : MonoBehaviour, ISubscribers
         currentPosition = transform.position;
         LimitMovementArea();
 
-        if (isLaunched) return;
+        if (isLaunched)
+        {
+            CheckMouseSlice();
+            return;
+        }
 
         if (isCaught)
             HandleMouseSwing();
@@ -129,7 +138,37 @@ public class Fish : MonoBehaviour, ISubscribers
         fishRigidbody2D.AddTorque(Random.Range(-torqueForce, torqueForce));
         transform.SetParent(null);
     }
+    
+    private void CheckMouseSlice()
+    {
+        if (InputManager.instance.isSlicing)
+        {
+            Vector3 mousePosition = InputManager.instance.worldPosition;
+            Collider2D hit = Physics2D.OverlapPoint(mousePosition);
 
+            if (hit != null && hit.gameObject == gameObject)
+            {
+                RegisterSlice();
+            }
+        }
+    }
+    
+    private void RegisterSlice()
+    {
+        currentSlices++;
+        Debug.Log($"Poisson touché {currentSlices}/{numberOfSlice}");
+
+        if (currentSlices >= numberOfSlice)
+        {
+            DestroyFish();
+        }
+    }
+    
+    private void DestroyFish()
+    {
+        Destroy(gameObject);
+    }
+    
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
         if (eventActions == EventManager.EventActions.LaunchFish && isCaught)

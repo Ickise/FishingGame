@@ -9,6 +9,8 @@ public class FishData : ScriptableObject
 
     [SerializeField] private float fishValue;
 
+    [SerializeField] private int requiredSlices;
+    
     public Sprite FishSprite => fishSprite;
     public Sprite ShadowSprite => shadowSprite;
 
@@ -16,5 +18,7 @@ public class FishData : ScriptableObject
 
     public float FishValue => fishValue;
 
+    public int RequiredSlices => requiredSlices;
+    
     public bool isCollected;
 }

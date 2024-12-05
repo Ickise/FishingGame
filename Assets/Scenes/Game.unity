@@ -244,6 +244,7 @@ MonoBehaviour:
   launchForce: 20
   torqueForce: 20
   burstForceVariation: 0.2
+  numberOfSlice: 3
 --- !u!212 &150362280
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -698,6 +699,7 @@ MonoBehaviour:
   launchForce: 20
   torqueForce: 20
   burstForceVariation: 0.2
+  numberOfSlice: 2
 --- !u!212 &1641341130
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -858,12 +860,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2d82b4a2826d1e48863fd745bf2995c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minXArea: -8
-  maxXArea: 8
-  fallSpeed: 100
+  minXPosition: -8
+  maxXPosition: 8
+  descendSpeed: 50
+  ascendSpeed: 10
   smoothTime: 0.1
-  transitionFallSpeed: 10
   transitionDuration: 0.5
+  surfaceValue: 0
   maxDepth: -50
 --- !u!4 &1780406736
 Transform:
@@ -1001,8 +1004,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b08feabbc6e613a4995d5f9550f9be06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isSlicing: 0
   mainCamera: {fileID: 519420031}
-  onClick:
+  onStart:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1780406734}
@@ -1029,6 +1033,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  onLaunch:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &1786559104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1059,6 +1066,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1786559103}
         m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: LaunchFishingRod
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1786559103}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
+        m_MethodName: SliceFish
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1126,7 +1145,7 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: c49de6e5-5aa9-4cf1-bc6e-2a95373a52c0
     m_ActionName: Player/New action
-  m_NeverAutoSwitchControlSchemes: 0
+  m_NeverAutoSwitchControlSchemes: 1
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
@@ -1174,6 +1193,7 @@ MonoBehaviour:
   launchForce: 20
   torqueForce: 20
   burstForceVariation: 0.2
+  numberOfSlice: 4
 --- !u!212 &1960621330
 SpriteRenderer:
   m_ObjectHideFlags: 0
