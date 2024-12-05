@@ -22,7 +22,6 @@ public class HookMovement : MonoBehaviour
     private bool isDescending = true;
 
     private Vector3 velocity;
-
     private Vector3 currentPosition;
     
     private void Start()
