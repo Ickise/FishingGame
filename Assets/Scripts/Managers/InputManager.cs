@@ -13,7 +13,6 @@ public class InputManager : MonoBehaviour, ISubscribers
     [SerializeField] private Camera mainCamera;
 
     [SerializeField] private UnityEvent onStart;
-    [SerializeField] private UnityEvent onLaunch;
 
     private bool hasLaunched;
 
@@ -54,10 +53,9 @@ public class InputManager : MonoBehaviour, ISubscribers
 
     public void SliceFish(InputAction.CallbackContext context)
     {
-        if (context.performed && hasLaunched)
+        if (hasLaunched)
         {
             isSlicing = context.performed;
-            Debug.Log("yes");
         }
     }
 

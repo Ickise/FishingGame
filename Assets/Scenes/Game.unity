@@ -1033,9 +1033,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  onLaunch:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &1786559104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1451,6 +1448,6 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 1743711487}
   - {fileID: 1780406736}
-  - {fileID: 150362281}
   - {fileID: 1960621331}
+  - {fileID: 150362281}
   - {fileID: 1641341131}

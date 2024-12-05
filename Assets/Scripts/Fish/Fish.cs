@@ -24,20 +24,22 @@ public class Fish : MonoBehaviour, ISubscribers
     [SerializeField] private int numberOfSlice = 0;
 
     //[SerializeField] private FishData fishData;
-    
+
     private bool isCaught;
     private bool isLaunched;
     private float currentSpeed = 50f;
     private float direction = 1f;
     private float defaultRotationZ;
-    
+
     private Vector3 previousMousePosition;
     private Vector3 currentPosition;
     private Vector3 velocity;
 
     private Rigidbody2D fishRigidbody2D;
-    
+
     private int currentSlices = 0;
+
+    private bool isBeingSliced;
 
     private void OnEnable()
     {
@@ -138,7 +140,7 @@ public class Fish : MonoBehaviour, ISubscribers
         fishRigidbody2D.AddTorque(Random.Range(-torqueForce, torqueForce));
         transform.SetParent(null);
     }
-    
+
     private void CheckMouseSlice()
     {
         if (InputManager.instance.isSlicing)
@@ -148,27 +150,36 @@ public class Fish : MonoBehaviour, ISubscribers
 
             if (hit != null && hit.gameObject == gameObject)
             {
+                if (isBeingSliced) return;
                 RegisterSlice();
+            }
+            else
+            {
+                isBeingSliced = false;
             }
         }
     }
-    
+
+
     private void RegisterSlice()
     {
         currentSlices++;
+
         Debug.Log($"Poisson touché {currentSlices}/{numberOfSlice}");
 
         if (currentSlices >= numberOfSlice)
         {
             DestroyFish();
         }
+
+        isBeingSliced = true;
     }
-    
+
     private void DestroyFish()
     {
         Destroy(gameObject);
     }
-    
+
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
         if (eventActions == EventManager.EventActions.LaunchFish && isCaught)
