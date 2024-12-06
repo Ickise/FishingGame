@@ -800,7 +800,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: GAME TITLE
+  m_text: Chill Fishing
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2626,9 +2626,9 @@ MonoBehaviour:
   - {fileID: 7106131489137912874, guid: f397ddfb57eb3d349969e980989ef0ca, type: 3}
   - {fileID: 7106131489137912874, guid: 3e4563359bb4beb45905de2f487791f8, type: 3}
   spawnAreaWidth: 7
-  spawnAreaHeight: 60
+  spawnAreaHeight: 800
   minDistanceBetweenFishY: 3
-  fishCount: 10
+  fishCount: 800
   maxSpawnY: -6
 --- !u!1 &1142088381
 GameObject:
@@ -3934,7 +3934,7 @@ MonoBehaviour:
   smoothTime: 0.1
   transitionDuration: 1
   surfaceValue: 0
-  maxDepth: -50
+  maxDepth: -800
 --- !u!4 &1780406736
 Transform:
   m_ObjectHideFlags: 0

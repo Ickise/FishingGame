@@ -105,7 +105,7 @@ MonoBehaviour:
   smoothTime: 0.1
   minXArea: -8
   maxXArea: 8
-  minYArea: -10
+  minYArea: -15
   maxYArea: 100
   launchForce: 20
   torqueForce: 20
