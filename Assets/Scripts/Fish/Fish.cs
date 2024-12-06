@@ -3,10 +3,11 @@ using UnityEngine;
 public class Fish : MonoBehaviour, ISubscribers
 {
     [Header("Animation Settings")] [SerializeField]
-    private float swingSpeed = 100f;
+    private float yOffsetAttach = -0.1f;
 
-    [SerializeField] private float yOffsetAttach = -0.1f;
-    [SerializeField] private float maxSwingAmount = 100f;
+    [SerializeField] private float vibrationSpeed = 8f;
+
+    [SerializeField] private float vibrationAmount = 0.1f;
 
     [Header("Movement Settings")] [SerializeField]
     private float smoothTime = 0.1f;
@@ -30,7 +31,7 @@ public class Fish : MonoBehaviour, ISubscribers
     private float direction = 1f;
     private float defaultRotationZ;
 
-    private Vector3 previousMousePosition;
+
     private Vector3 currentPosition;
     private Vector3 velocity;
 
@@ -59,7 +60,6 @@ public class Fish : MonoBehaviour, ISubscribers
     private void Initialize()
     {
         defaultRotationZ = transform.rotation.eulerAngles.z;
-        previousMousePosition = InputManager.instance.worldPosition;
         fishRigidbody2D = GetComponent<Rigidbody2D>();
 
         fishData.isCollected = false; // ne pas oublier de l'enlever
@@ -68,6 +68,7 @@ public class Fish : MonoBehaviour, ISubscribers
     private void Update()
     {
         currentPosition = transform.position;
+
         LimitMovementArea();
 
         if (isLaunched)
@@ -88,18 +89,16 @@ public class Fish : MonoBehaviour, ISubscribers
 
         transform.SetParent(hook);
         isCaught = true;
+
         transform.localPosition = new Vector3(0, hook.childCount * yOffsetAttach, 0);
+
         fishRigidbody2D.isKinematic = true;
     }
 
     private void HandleMouseSwing()
     {
-        Vector3 currentMousePosition = InputManager.instance.worldPosition;
-        float mouseSpeedX = currentMousePosition.x - previousMousePosition.x;
-        previousMousePosition = currentMousePosition;
-
-        float swingAngle = Mathf.Clamp(mouseSpeedX * swingSpeed, -maxSwingAmount, maxSwingAmount);
-        transform.localEulerAngles = new Vector3(0, 0, defaultRotationZ - swingAngle);
+        float vibration = Mathf.Sin(Time.time * vibrationSpeed) * vibrationAmount;
+        transform.eulerAngles = new Vector3(0, transform.eulerAngles.y, defaultRotationZ + vibration);
     }
 
     private void HandleBasicMovement()
@@ -111,6 +110,7 @@ public class Fish : MonoBehaviour, ISubscribers
         );
 
         currentPosition = Vector3.SmoothDamp(currentPosition, targetPosition, ref velocity, smoothTime);
+
         transform.eulerAngles = new Vector3(0f, direction == 1 ? 180f : 0f, 0f);
         transform.position = currentPosition;
     }
@@ -128,7 +128,7 @@ public class Fish : MonoBehaviour, ISubscribers
             float clampedY = Mathf.Clamp(currentPosition.y, minYArea, maxYArea);
             currentPosition = new Vector3(clampedX, clampedY, 0);
         }
-
+        
         transform.position = currentPosition;
     }
 
