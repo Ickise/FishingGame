@@ -8,13 +8,19 @@ public class CameraMovement : MonoBehaviour, ISubscribers
     [SerializeField] private Transform hookTransform;
 
     [Header("Settings")] [SerializeField] private float yPositionOffset = 3f;
+    [Header("Settings")] [SerializeField] private float yPositionOffsetOnCaught = 5f;
     [SerializeField] private float newSize = 10f;
     [SerializeField] private float shakeDuration = 1f;
     [SerializeField] private float shakeMagnitude = 1f;
+    [SerializeField] private float smoothTime = 0.1f;
 
     private Vector3 initialPosition;
+
+    private Vector3 velocity;
     private float originalSize;
+
     private bool isFollowingHook = true;
+    private bool isFollowingHookWithOffset;
     private bool isShaking;
 
     private void OnEnable()
@@ -29,7 +35,7 @@ public class CameraMovement : MonoBehaviour, ISubscribers
 
     private void Start()
     {
-        initialPosition = mainCamera.transform.position;
+        initialPosition = new Vector3(mainCamera.transform.position.x, 0, mainCamera.transform.position.z) ;
         originalSize = mainCamera.orthographicSize;
     }
 
@@ -51,11 +57,12 @@ public class CameraMovement : MonoBehaviour, ISubscribers
 
     private void FollowHook()
     {
-        mainCamera.transform.position = new Vector3(
-            mainCamera.transform.position.x,
-            hookTransform.position.y - yPositionOffset,
-            mainCamera.transform.position.z
-        );
+        Vector3 targetTransform = new Vector3(mainCamera.transform.position.x, isFollowingHookWithOffset
+            ? hookTransform.position.y + yPositionOffset
+            : hookTransform.position.y - yPositionOffset, mainCamera.transform.position.z);
+
+        mainCamera.transform.position = 
+            Vector3.SmoothDamp(mainCamera.transform.position, targetTransform, ref velocity, smoothTime);
     }
 
     private void AdjustForLaunch()
@@ -96,6 +103,11 @@ public class CameraMovement : MonoBehaviour, ISubscribers
         {
             isFollowingHook = false;
             TriggerCameraShake();
+        }
+
+        if (eventActions == EventManager.EventActions.CaughtFish)
+        {
+            isFollowingHookWithOffset = true;
         }
     }
 

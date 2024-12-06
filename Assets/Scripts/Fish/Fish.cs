@@ -14,7 +14,7 @@ public class Fish : MonoBehaviour, ISubscribers
 
     [SerializeField] private float minXArea = -8f;
     [SerializeField] private float maxXArea = 8f;
-    [SerializeField] private float minYArea = 0f;
+    [SerializeField] private float minYArea = -10f;
     [SerializeField] private float maxYArea = 5f;
 
     [Header("Launch Settings")] [SerializeField]
