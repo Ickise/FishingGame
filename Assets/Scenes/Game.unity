@@ -2511,8 +2511,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fishCollection:
   - {fileID: 11400000, guid: d1203ad6d5788ac4d92f2aec2ec9a976, type: 2}
-  - {fileID: 11400000, guid: b77dd920470093c4b98d54fa47919519, type: 2}
   - {fileID: 11400000, guid: 801f3a541228dc9489e24f5574f88888, type: 2}
+  - {fileID: 11400000, guid: b77dd920470093c4b98d54fa47919519, type: 2}
+  - {fileID: 11400000, guid: 581455c0faa86774abf696f124ecb535, type: 2}
   fishCardPrefab: {fileID: 7030645807260796526, guid: a50e2579eb77d2d489140853f7e57708, type: 3}
   cardParent: {fileID: 722281823}
 --- !u!1 &940570120
@@ -2779,6 +2780,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fishPrefabs:
   - {fileID: 7106131489137912874, guid: 514324aec9b80e74e8c5345d7ed91d11, type: 3}
+  - {fileID: 7106131489137912874, guid: 31815c8ee9f10c14aa3f075198065f38, type: 3}
+  - {fileID: 7106131489137912874, guid: f397ddfb57eb3d349969e980989ef0ca, type: 3}
+  - {fileID: 7106131489137912874, guid: 3e4563359bb4beb45905de2f487791f8, type: 3}
   spawnAreaWidth: 7
   spawnAreaHeight: 60
   minDistanceBetweenFishY: 3

@@ -2,17 +2,16 @@ using UnityEngine;
 
 public class DynamicSlashEffect : MonoBehaviour
 {
-    [Header("Line Renderer")] [SerializeField]
-    private LineRenderer lineRenderer;
-
+    [Header("Line Renderer")]
+    [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float lineWidth = 0.5f;
-    [SerializeField] private float trailDuration = 0.5f;
+    [SerializeField] private float trailDuration = 0.5f;  
     [SerializeField] private int maxPoints = 20;
 
     private bool isDrawing;
     private float[] segmentLifetimes;
-
     private float elapsedTrailTime;
+    private Vector3 lastMousePosition;
 
     private void Start()
     {
@@ -58,10 +57,10 @@ public class DynamicSlashEffect : MonoBehaviour
     {
         Vector3 currentMousePosition = InputManager.instance.worldPosition;
 
-        if (lineRenderer.positionCount == 0 ||
-            Vector3.Distance(lineRenderer.GetPosition(lineRenderer.positionCount - 1), currentMousePosition) > 0.1f)
+        if (lineRenderer.positionCount == 0 || Vector3.Distance(lastMousePosition, currentMousePosition) > 0.1f)
         {
             AddPointToLine(currentMousePosition);
+            lastMousePosition = currentMousePosition;
         }
     }
 
@@ -94,63 +93,44 @@ public class DynamicSlashEffect : MonoBehaviour
                 segmentLifetimes[i] -= Time.deltaTime;
             }
 
-            for (int i = 1; i < lineRenderer.positionCount; i++)
-            {
-                segmentLifetimes[i - 1] = segmentLifetimes[i];
-            }
+            ApplyFadeEffect();
 
-            if (elapsedTrailTime >= trailDuration)
-            {
-                ApplyFadeEffect();
-            }
-
-            if (segmentLifetimes.Length > 0 && segmentLifetimes[0] <= 0f)
+            if (segmentLifetimes[0] <= 0f)
             {
                 OnFadeComplete();
             }
         }
     }
 
-
     private void ApplyFadeEffect()
     {
+        int keysCount = Mathf.Min(lineRenderer.positionCount, 8);
+
         Gradient gradient = new Gradient();
-        GradientColorKey[] colorKeys = new GradientColorKey[Mathf.Min(lineRenderer.positionCount, 8)];
-        GradientAlphaKey[] alphaKeys = new GradientAlphaKey[Mathf.Min(lineRenderer.positionCount, 8)];
+        GradientColorKey[] colorKeys = new GradientColorKey[keysCount];
+        GradientAlphaKey[] alphaKeys = new GradientAlphaKey[keysCount];
 
-        for (int i = 0; i < colorKeys.Length; i++)
+        for (int i = 0; i < keysCount; i++)
         {
-            float segmentIndex = (float)i / lineRenderer.positionCount;
-            float t = segmentLifetimes[i] / trailDuration;
+            float segmentIndex = (float)i / (keysCount - 1); 
 
-            Color color = Color.white;
+            int segmentIdx = Mathf.FloorToInt(i * (lineRenderer.positionCount / (float)keysCount));
 
-            colorKeys[i] = new GradientColorKey(color, segmentIndex);
-            alphaKeys[i] = new GradientAlphaKey(Mathf.Clamp01(1 - t), segmentIndex);
+            float t = Mathf.Clamp01(segmentLifetimes[segmentIdx] / trailDuration);  
+
+            colorKeys[i] = new GradientColorKey(Color.white, segmentIndex);
+            alphaKeys[i] = new GradientAlphaKey(t, segmentIndex);
         }
 
         gradient.SetKeys(colorKeys, alphaKeys);
         lineRenderer.colorGradient = gradient;
-
-        bool allSegmentsFaded = true;
-        foreach (float lifetime in segmentLifetimes)
-        {
-            if (lifetime < trailDuration)
-            {
-                allSegmentsFaded = false;
-                break;
-            }
-        }
-
-        if (allSegmentsFaded)
-        {
-            OnFadeComplete();
-        }
     }
+
 
     private void OnFadeComplete()
     {
         lineRenderer.positionCount = 0;
         elapsedTrailTime = 0f;
+        lastMousePosition = Vector3.zero;
     }
 }

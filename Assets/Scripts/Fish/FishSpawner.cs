@@ -29,7 +29,7 @@ public class FishSpawner : MonoBehaviour
         {
             GameObject randomFishPrefab = fishPrefabs[Random.Range(0, fishPrefabs.Length)];
 
-            float randomX = Random.Range(-spawnAreaWidth / 2f, spawnAreaWidth / 2f);
+            float randomX = Random.Range(-spawnAreaWidth, spawnAreaWidth);
 
             float spawnY = lastSpawnedY -
                            Random.Range(minDistanceBetweenFishY, minDistanceBetweenFishY * Random.Range(0.2f, 2.5f));

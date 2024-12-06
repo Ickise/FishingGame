@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa8732f5fd7592b4d926818e116b0b1f, type: 3}
-  m_Name: ClassicFish
+  m_Name: FatFish
   m_EditorClassIdentifier: 
-  fishSprite: {fileID: 21300000, guid: 1b800ceed7ccb54438834ed456196f66, type: 3}
-  shadowSprite: {fileID: 21300000, guid: efbc646667a3db842833a94a6308eb0f, type: 3}
-  fishName: ClassicFish
-  fishValue: 20
-  requiredSlices: 4
+  fishSprite: {fileID: 21300000, guid: 3144070a1d8ccae43aa8cea6fecdf2fe, type: 3}
+  shadowSprite: {fileID: 21300000, guid: 875b00493cb22f5498b0ee35756baa44, type: 3}
+  fishName: Fat Fish
+  fishValue: 200
+  requiredSlices: 10
   isCollected: 0
