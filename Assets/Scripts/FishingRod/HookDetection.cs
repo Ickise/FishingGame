@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class HookDetection : MonoBehaviour, ISubscribers
 {
-    private List<Fish> fishes = new List<Fish>();
+    [SerializeField] private List<Fish> fishes = new List<Fish>();
 
     private Fish fish;
 
@@ -33,7 +33,13 @@ public class HookDetection : MonoBehaviour, ISubscribers
             fishes.Add(fish);
             fish.AttachToHook(transform);
 
-            UiManager.instance.UpdateFishCount(fishes);
+            UiManager.instance.UpdateFishCount(fishes.Count);
+        }
+
+        if (eventActions == EventManager.EventActions.SliceFish && data is Fish slicedFish)
+        {
+            fishes.Remove(slicedFish);
+            UiManager.instance.UpdateFishCount(fishes.Count);
         }
     }
 }

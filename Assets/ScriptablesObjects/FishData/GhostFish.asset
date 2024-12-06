@@ -15,6 +15,6 @@ MonoBehaviour:
   fishSprite: {fileID: 21300000, guid: a678c620e709a0b478126da0b0f0415b, type: 3}
   shadowSprite: {fileID: 21300000, guid: b2edcdb131fdcb1438ec7f57f9f0179c, type: 3}
   fishName: Ghost Fish
-  fishValue: 3000
-  requiredSlices: 8
-  isCollected: 0
+  fishValue: 1000
+  requiredSlices: 5
+  isCollected: 1

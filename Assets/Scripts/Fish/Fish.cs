@@ -27,6 +27,7 @@ public class Fish : MonoBehaviour, ISubscribers
 
     private bool isCaught;
     private bool isLaunched;
+    private bool isSliced;
     private float currentSpeed = 50f;
     private float direction = 1f;
     private float defaultRotationZ;
@@ -74,6 +75,7 @@ public class Fish : MonoBehaviour, ISubscribers
         if (isLaunched)
         {
             CheckMouseSlice();
+            CheckOutOfBoundsWithMargin();
             return;
         }
 
@@ -172,6 +174,7 @@ public class Fish : MonoBehaviour, ISubscribers
 
         if (currentSlices >= numberOfSlice)
         {
+            isSliced = true;
             DestroyFish();
         }
 
@@ -180,8 +183,16 @@ public class Fish : MonoBehaviour, ISubscribers
 
     private void DestroyFish()
     {
-        EventManager.instance.NotifySubscribers(EventManager.EventActions.SliceFish);
+        EventManager.instance.NotifySubscribers(EventManager.EventActions.SliceFish, this);
         Destroy(gameObject);
+    }
+
+    private void CheckOutOfBoundsWithMargin()
+    {
+        if (transform.position.y <= minYArea)
+        {
+            DestroyFish();
+        }
     }
 
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
@@ -192,7 +203,7 @@ public class Fish : MonoBehaviour, ISubscribers
             LaunchFish();
         }
 
-        if (eventActions == EventManager.EventActions.SliceFish)
+        if (eventActions == EventManager.EventActions.SliceFish && isSliced)
         {
             ResourceManager.instance.AddMoney(fishData.FishValue);
             UiManager.instance.UpdatePlayerMoney();

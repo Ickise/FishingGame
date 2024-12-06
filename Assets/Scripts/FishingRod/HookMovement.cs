@@ -13,6 +13,8 @@ public class HookMovement : MonoBehaviour, ISubscribers
     [SerializeField] private float surfaceValue = 0f;
     [SerializeField] private int maxDepth = -5;
 
+    [SerializeField] private GameObject visual;
+    
     private Vector3 velocity;
     private float currentSpeed;
     private float transitionTimer = 0f;
@@ -120,7 +122,8 @@ public class HookMovement : MonoBehaviour, ISubscribers
     {
         hasLaunched = true;
         EventManager.instance.NotifySubscribers(EventManager.EventActions.LaunchFish);
-        gameObject.SetActive(false);
+        visual.SetActive(false);
+        enabled = false;
     }
 
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
@@ -133,7 +136,6 @@ public class HookMovement : MonoBehaviour, ISubscribers
 
             case EventManager.EventActions.LaunchFish:
                 hasLaunched = true;
-                gameObject.SetActive(false);
                 break;
         }
     }
