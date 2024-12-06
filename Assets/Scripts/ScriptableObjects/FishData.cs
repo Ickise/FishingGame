@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(menuName = "ScriptableObject/FishData")]
 public class FishData : ScriptableObject
 {
     [SerializeField] private Sprite fishSprite;
@@ -7,7 +8,7 @@ public class FishData : ScriptableObject
 
     [SerializeField] private string fishName;
 
-    [SerializeField] private float fishValue;
+    [SerializeField] private int fishValue;
 
     [SerializeField] private int requiredSlices;
     
@@ -16,7 +17,7 @@ public class FishData : ScriptableObject
 
     public string FishName => fishName;
 
-    public float FishValue => fishValue;
+    public int FishValue => fishValue;
 
     public int RequiredSlices => requiredSlices;
     

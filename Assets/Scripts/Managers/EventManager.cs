@@ -10,6 +10,8 @@ public class EventManager : MonoBehaviour
     {
         CaughtFish,
         LaunchFish,
+        SliceFish,
+        EndSlice,
     }
 
     private List<ISubscribers> subscribers;

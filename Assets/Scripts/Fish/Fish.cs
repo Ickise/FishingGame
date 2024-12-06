@@ -3,7 +3,7 @@ using UnityEngine;
 public class Fish : MonoBehaviour, ISubscribers
 {
     [Header("Animation Settings")] [SerializeField]
-    private float swingSpeed = 50f;
+    private float swingSpeed = 100f;
 
     [SerializeField] private float yOffsetAttach = -0.1f;
     [SerializeField] private float maxSwingAmount = 100f;
@@ -19,11 +19,10 @@ public class Fish : MonoBehaviour, ISubscribers
     [Header("Launch Settings")] [SerializeField]
     private float launchForce = 20f;
 
-    [SerializeField] private float torqueForce = 300f;
+    [SerializeField] private float torqueForce = 20f;
     [SerializeField] private float burstForceVariation = 0.2f;
-    [SerializeField] private int numberOfSlice = 0;
 
-    //[SerializeField] private FishData fishData;
+    [SerializeField] private FishData fishData;
 
     private bool isCaught;
     private bool isLaunched;
@@ -38,6 +37,7 @@ public class Fish : MonoBehaviour, ISubscribers
     private Rigidbody2D fishRigidbody2D;
 
     private int currentSlices = 0;
+    private int numberOfSlice => fishData.RequiredSlices;
 
     private bool isBeingSliced;
 
@@ -177,6 +177,7 @@ public class Fish : MonoBehaviour, ISubscribers
 
     private void DestroyFish()
     {
+        EventManager.instance.NotifySubscribers(EventManager.EventActions.SliceFish);
         Destroy(gameObject);
     }
 
@@ -186,6 +187,11 @@ public class Fish : MonoBehaviour, ISubscribers
         {
             isLaunched = true;
             LaunchFish();
+        }
+
+        if (eventActions == EventManager.EventActions.SliceFish)
+        {
+            UiManager.instance.UpdatePlayerMoney(fishData.FishValue);
         }
     }
 }

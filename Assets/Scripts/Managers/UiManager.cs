@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class UiManager : MonoBehaviour
@@ -9,6 +7,7 @@ public class UiManager : MonoBehaviour
     public static UiManager instance;
 
     [SerializeField] private TextMeshProUGUI fishCountText;
+    [SerializeField] private TextMeshProUGUI playerMoneyText;
 
     private void Awake()
     {
@@ -35,10 +34,16 @@ public class UiManager : MonoBehaviour
     private void Initialize()
     {
         fishCountText.text = "Fish Count:";
+        playerMoneyText.text = "0€";
     }
 
     public void UpdateFishCount(List<Fish> fishList)
     {
         fishCountText.text = "Fish Count:" + fishList.Count;
+    }
+    
+    public void UpdatePlayerMoney(int money)
+    {
+        playerMoneyText.text = money + "€";
     }
 }
