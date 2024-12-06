@@ -85,8 +85,6 @@ public class DynamicSlashEffect : MonoBehaviour
     {
         if (lineRenderer.positionCount > 0)
         {
-            elapsedTrailTime += Time.deltaTime;
-
             for (int i = 0; i < lineRenderer.positionCount; i++)
             {
                 segmentLifetimes[i] -= Time.deltaTime;
@@ -129,7 +127,6 @@ public class DynamicSlashEffect : MonoBehaviour
     private void OnFadeComplete()
     {
         lineRenderer.positionCount = 0;
-        elapsedTrailTime = 0f;
         lastMousePosition = Vector3.zero;
     }
 }
