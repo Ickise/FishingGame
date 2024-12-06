@@ -8,9 +8,8 @@ public class CameraMovement : MonoBehaviour, ISubscribers
     [SerializeField] private Transform hookTransform;
 
     [Header("Settings")] [SerializeField] private float yPositionOffset = 3f;
-    [Header("Settings")] [SerializeField] private float yPositionOffsetOnCaught = 5f;
     [SerializeField] private float newSize = 10f;
-    [SerializeField] private float shakeDuration = 1f;
+    [SerializeField] private float shakeDuration = 0.2f;
     [SerializeField] private float shakeMagnitude = 1f;
     [SerializeField] private float smoothTime = 0.1f;
 
@@ -35,7 +34,7 @@ public class CameraMovement : MonoBehaviour, ISubscribers
 
     private void Start()
     {
-        initialPosition = new Vector3(mainCamera.transform.position.x, 0, mainCamera.transform.position.z) ;
+        initialPosition = transform.position;
         originalSize = mainCamera.orthographicSize;
     }
 
@@ -51,7 +50,7 @@ public class CameraMovement : MonoBehaviour, ISubscribers
         }
         else
         {
-            AdjustForLaunch();
+            AdjustCameraPosition(newSize);
         }
     }
 
@@ -61,11 +60,11 @@ public class CameraMovement : MonoBehaviour, ISubscribers
             ? hookTransform.position.y + yPositionOffset
             : hookTransform.position.y - yPositionOffset, mainCamera.transform.position.z);
 
-        mainCamera.transform.position = 
+        mainCamera.transform.position =
             Vector3.SmoothDamp(mainCamera.transform.position, targetTransform, ref velocity, smoothTime);
     }
 
-    private void AdjustForLaunch()
+    private void AdjustCameraPosition(float newSize)
     {
         mainCamera.orthographicSize = Mathf.Lerp(mainCamera.orthographicSize, newSize, Time.deltaTime * 2f);
         mainCamera.transform.position =
@@ -79,7 +78,7 @@ public class CameraMovement : MonoBehaviour, ISubscribers
 
         mainCamera.transform.position = new Vector3(
             initialPosition.x + offsetX,
-            initialPosition.y + offsetY,
+            0 + offsetY,
             initialPosition.z
         );
 
@@ -99,21 +98,31 @@ public class CameraMovement : MonoBehaviour, ISubscribers
 
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
+        if (eventActions == EventManager.EventActions.CaughtFish)
+        {
+            isFollowingHookWithOffset = true;
+        }
+
         if (eventActions == EventManager.EventActions.LaunchFish)
         {
             isFollowingHook = false;
             TriggerCameraShake();
         }
 
-        if (eventActions == EventManager.EventActions.CaughtFish)
+        if (eventActions == EventManager.EventActions.EndSlice)
         {
-            isFollowingHookWithOffset = true;
+            ResetCameraPositionAndSize();
         }
     }
 
-    public void ResetCamera()
+    private void ResetCameraPositionAndSize()
     {
-        isFollowingHook = true;
+        mainCamera.transform.position = initialPosition;
+
         mainCamera.orthographicSize = originalSize;
+        isFollowingHook = true;
+        isFollowingHookWithOffset = false;
+        isShaking = false;
+        shakeDuration = 0.2f;
     }
 }

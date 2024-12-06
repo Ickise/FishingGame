@@ -144,6 +144,14 @@ public class Fish : MonoBehaviour, ISubscribers
         fishRigidbody2D.AddForce(randomForce.normalized * strength, ForceMode2D.Impulse);
         fishRigidbody2D.AddTorque(Random.Range(-torqueForce, torqueForce) * 100);
         transform.SetParent(null);
+        Debug.Log("random force:" + randomForce );
+        Debug.Log("strength:" + strength );
+        Debug.Log(fishRigidbody2D.isKinematic);
+        Debug.Log("normalized:" + randomForce.normalized );
+        Debug.Log("oui:" + randomForce.normalized * strength );
+        Debug.Log("torque:" + Random.Range(-torqueForce, torqueForce) * 100 );
+
+
     }
 
     private void CheckMouseSlice()
@@ -204,6 +212,7 @@ public class Fish : MonoBehaviour, ISubscribers
             isLaunched = true;
             LaunchFish();
         }
+
         if (eventActions == EventManager.EventActions.SliceFish && isSliced)
         {
             GameManager.instance.AddMoney(fishData.FishValue);

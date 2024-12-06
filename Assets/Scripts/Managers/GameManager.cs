@@ -1,13 +1,11 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour, ISubscribers
 {
     public static GameManager instance;
-
-    [Header("Game States")] public bool isGameRunning;
-    public bool isGamePaused;
 
     [Header("Game Settings")] [SerializeField]
     private int maxFishCaught = 100;
@@ -19,6 +17,8 @@ public class GameManager : MonoBehaviour
 
     private int fishCaught;
     [SerializeField] private List<Fish> caughtFishes = new List<Fish>();
+
+    [SerializeField] private GameObject fishRod;
 
     private void Awake()
     {
@@ -36,6 +36,16 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    
+    private void OnEnable()
+    {
+        EventManager.instance.Attach(this);
+    }
+
+    private void OnDisable()
+    {
+        EventManager.instance.Detach(this);
+    }
 
     private void Start()
     {
@@ -44,22 +54,23 @@ public class GameManager : MonoBehaviour
 
     private void InitializeGame()
     {
-        isGameRunning = true;
-        isGamePaused = false;
         fishCaught = 0;
         caughtFishes.Clear();
         Time.timeScale = 1f;
 
         uiManager.UpdateFishCount(fishCaught);
         uiManager.UpdatePlayerMoney();
+        fishRod.SetActive(false);
     }
 
     public void AddFish(Fish fish)
     {
-        if (caughtFishes.Contains(fish)) return;
-        caughtFishes.Add(fish);
-        fishCaught++;
-        uiManager.UpdateFishCount(fishCaught);
+        if (!caughtFishes.Contains(fish))
+        {
+            caughtFishes.Add(fish);
+            fishCaught++;
+            uiManager.UpdateFishCount(fishCaught);
+        }
     }
 
     public void RemoveFish(Fish fish)
@@ -67,6 +78,11 @@ public class GameManager : MonoBehaviour
         caughtFishes.Remove(fish);
         fishCaught--;
         uiManager.UpdateFishCount(fishCaught);
+
+        if (caughtFishes.Count == 0)
+        {
+            EventManager.instance.NotifySubscribers(EventManager.EventActions.EndSlice);
+        }
     }
 
     public void AddMoney(int amount)
@@ -84,13 +100,11 @@ public class GameManager : MonoBehaviour
     {
         if (isPaused)
         {
-            isGamePaused = true;
             Time.timeScale = 0f;
             menuManager.PauseGame(true);
         }
         else
         {
-            isGamePaused = false;
             Time.timeScale = 1f;
             menuManager.PauseGame(false);
         }
@@ -98,12 +112,29 @@ public class GameManager : MonoBehaviour
 
     private void EndGame()
     {
-        isGameRunning = false;
         Time.timeScale = 0f;
     }
 
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public int FishesCount()
+    {
+        return caughtFishes.Count;
+    }
+
+    public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
+    {
+        if (eventActions == EventManager.EventActions.LaunchFish)
+        {
+            fishRod.SetActive(false);
+        }
+
+        if (eventActions == EventManager.EventActions.EndSlice)
+        {
+            fishRod.SetActive(true);
+        }
     }
 }

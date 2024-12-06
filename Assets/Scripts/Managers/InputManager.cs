@@ -14,9 +14,11 @@ public class InputManager : MonoBehaviour, ISubscribers
 
     [SerializeField] private Camera mainCamera;
 
-    [SerializeField] private UnityEvent onStart;
+    [SerializeField] private GameObject fishRod;
 
     private bool hasLaunched;
+    
+    public bool firstGame;
 
     private void Awake()
     {
@@ -47,9 +49,10 @@ public class InputManager : MonoBehaviour, ISubscribers
 
     public void LaunchFishingRod(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && !firstGame)
         {
-            onStart.Invoke();
+            fishRod.SetActive(true);
+            firstGame = true;
         }
     }
 
@@ -73,7 +76,7 @@ public class InputManager : MonoBehaviour, ISubscribers
     {
         if (context.started)
         {
-            isPausing = !isPausing; 
+            isPausing = !isPausing;
             GameManager.instance.PauseGame(isPausing);
         }
     }
@@ -82,8 +85,12 @@ public class InputManager : MonoBehaviour, ISubscribers
     {
         if (eventActions == EventManager.EventActions.LaunchFish)
         {
-            onStart = new UnityEvent();
             hasLaunched = true;
+        }
+        if (eventActions == EventManager.EventActions.EndSlice)
+        {
+            hasLaunched = false;
+            isSlicing = false;
         }
     }
 }

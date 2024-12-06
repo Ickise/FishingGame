@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class HookMovement : MonoBehaviour, ISubscribers
@@ -13,25 +14,22 @@ public class HookMovement : MonoBehaviour, ISubscribers
     [SerializeField] private float surfaceValue = 0f;
     [SerializeField] private int maxDepth = -5;
 
-    [SerializeField] private GameObject visual;
-    
-    [SerializeField] private Collider2D hookCollider2D;
-    
     private Vector3 velocity;
     private float currentSpeed;
     private float transitionTimer = 0f;
     private bool isDescending = true;
     private bool isTransitioning;
     private bool hasLaunched;
+    private bool isOnSurface;
 
     private Vector3 currentPosition;
+    private Vector3 initialPosition;
 
     private bool IsTooDeep() => currentPosition.y <= maxDepth;
 
-    private bool IsOnSurface() => currentPosition.y >= surfaceValue;
-
     private void OnEnable()
     {
+        ResetParameters();
         EventManager.instance.Attach(this);
     }
 
@@ -47,6 +45,7 @@ public class HookMovement : MonoBehaviour, ISubscribers
 
     private void Initialize()
     {
+        initialPosition = transform.position;
         currentPosition = transform.position;
         currentSpeed = descendSpeed;
     }
@@ -54,13 +53,14 @@ public class HookMovement : MonoBehaviour, ISubscribers
     private void Update()
     {
         currentPosition = transform.position;
+        IsOnSurface();
 
         if (!hasLaunched)
         {
             FollowMouse();
             LimitHorizontalMovement();
 
-            if (IsOnSurface())
+            if (isOnSurface)
             {
                 TriggerLaunch();
             }
@@ -118,28 +118,44 @@ public class HookMovement : MonoBehaviour, ISubscribers
         isTransitioning = false;
         currentSpeed = descendSpeed;
         isDescending = false;
+        isOnSurface = false;
     }
 
     private void TriggerLaunch()
     {
-        hasLaunched = true;
         EventManager.instance.NotifySubscribers(EventManager.EventActions.LaunchFish);
-        hookCollider2D.enabled = false;
-        visual.SetActive(false);
-        enabled = false;
+        hasLaunched = true;
+    }
+
+    private void IsOnSurface()
+    {
+        if (currentPosition.y >= surfaceValue && GameManager.instance.FishesCount() != 0)
+        {
+            isOnSurface = true;
+        }
+        else
+        {
+            isOnSurface = false;
+        }
+    }
+
+    private void ResetParameters()
+    {
+        hasLaunched = false;
+        isTransitioning = false;
+        isOnSurface = false;
+        isDescending = true;
+        currentSpeed = descendSpeed;
+        transform.position = initialPosition;
+        currentPosition = transform.position;
+        transitionTimer = 0f;
     }
 
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
-        switch (eventActions)
+        if (eventActions == EventManager.EventActions.CaughtFish)
         {
-            case EventManager.EventActions.CaughtFish:
-                isTransitioning = true;
-                break;
-
-            case EventManager.EventActions.LaunchFish:
-                hasLaunched = true;
-                break;
+            isTransitioning = true;
         }
     }
 }

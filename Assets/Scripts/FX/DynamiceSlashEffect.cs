@@ -39,6 +39,8 @@ public class DynamicSlashEffect : MonoBehaviour
         }
 
         UpdateTrailLifetime();
+        
+        if(!InputManager.instance.isSlicing) gameObject.SetActive(false);
     }
 
     private void StartDrawing()
