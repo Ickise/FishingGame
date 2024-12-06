@@ -1,37 +1,82 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class CollectionManager : MonoBehaviour, ISubscribers
+public class CollectionManager : MonoBehaviour
 {
-    [SerializeField] private List<FishData> fishDatasCollection = new List<FishData>();
+    public static CollectionManager instance;
 
-    private void OnEnable()
+    [SerializeField] private List<FishData> fishCollection;
+
+    [SerializeField] private GameObject fishCardPrefab;
+
+    [SerializeField] private Transform cardParent;
+
+    private Image fishImage;
+
+    private TextMeshProUGUI fishName;
+    private TextMeshProUGUI fishValue;
+
+    private void Awake()
     {
-        EventManager.instance.Attach(this);
+        PreInitialize();
     }
 
-    private void OnDisable()
+    private void PreInitialize()
     {
-        EventManager.instance.Detach(this);
-    }
-
-    public void UpdateSubscriber(EventManager.EventActions eventAction, object data)
-    {
-        if (eventAction == EventManager.EventActions.CaughtFish)
+        if (instance == null)
         {
-            FishData fishData = data as FishData;
-            
-            if (fishData != null && !fishDatasCollection.Contains(fishData))
-            {
-                fishDatasCollection.Add(fishData);
-                fishData.isCollected = true;
-                UpdateUI(fishData);
-            }
+            instance = this;
+        }
+        else
+        {
+            Destroy(instance.gameObject);
         }
     }
     
-    private void UpdateUI(FishData fishData)
+    private void PopulateCollection()
     {
-        Debug.Log($"Poisson ajouté à la collection: {fishData.FishName}");
+        foreach (FishData fish in fishCollection)
+        {
+            GameObject card = Instantiate(fishCardPrefab, cardParent);
+            
+            fishImage = card.transform.GetChild(1).GetComponentInChildren<Image>();
+
+            fishName = card.transform.GetChild(2).GetComponentInChildren<TextMeshProUGUI>();
+            fishValue = card.transform.GetChild(3).GetComponentInChildren<TextMeshProUGUI>();
+
+            if (fish.isCollected)
+            {
+                fishImage.sprite = fish.FishSprite;
+                fishName.text = fish.FishName;
+                fishValue.text = $"{fish.FishValue} €";
+            }
+            else
+            {
+                fishImage.sprite = fish.ShadowSprite;
+                fishName.text = "???";
+                fishValue.text = "???";
+            }
+        }
+    }
+
+    public void UnlockFish(FishData newFish)
+    {
+        if (!newFish.isCollected)
+        {
+            newFish.isCollected = true;
+            PopulateCollection();
+        }
+    }
+
+    public void RefreshCollection()
+    {
+        foreach (Transform child in cardParent)
+        {
+            Destroy(child.gameObject);
+        }
+
+        PopulateCollection();
     }
 }

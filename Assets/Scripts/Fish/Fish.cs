@@ -61,6 +61,8 @@ public class Fish : MonoBehaviour, ISubscribers
         defaultRotationZ = transform.rotation.eulerAngles.z;
         previousMousePosition = InputManager.instance.worldPosition;
         fishRigidbody2D = GetComponent<Rigidbody2D>();
+
+        fishData.isCollected = false; // ne pas oublier de l'enlever
     }
 
     private void Update()
@@ -192,6 +194,7 @@ public class Fish : MonoBehaviour, ISubscribers
         if (eventActions == EventManager.EventActions.SliceFish)
         {
             UiManager.instance.UpdatePlayerMoney(fishData.FishValue);
+            CollectionManager.instance.UnlockFish(fishData);
         }
     }
 }

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa8732f5fd7592b4d926818e116b0b1f, type: 3}
   m_Name: ClassicFish
   m_EditorClassIdentifier: 
-  fishSprite: {fileID: 0}
-  shadowSprite: {fileID: 0}
+  fishSprite: {fileID: 21300000, guid: 1b800ceed7ccb54438834ed456196f66, type: 3}
+  shadowSprite: {fileID: 21300000, guid: efbc646667a3db842833a94a6308eb0f, type: 3}
   fishName: ClassicFish
   fishValue: 20
   requiredSlices: 4
