@@ -10,7 +10,6 @@ public class DynamicSlashEffect : MonoBehaviour
 
     private bool isDrawing;
     private float[] segmentLifetimes;
-    private float elapsedTrailTime;
     private Vector3 lastMousePosition;
 
     private void Start()
