@@ -9,6 +9,8 @@ public class InputManager : MonoBehaviour, ISubscribers
     public Vector3 worldPosition { get; set; }
 
     public bool isSlicing;
+    
+    public bool isPausing;
 
     [SerializeField] private Camera mainCamera;
 
@@ -65,6 +67,14 @@ public class InputManager : MonoBehaviour, ISubscribers
         mousePosition.z = 0f;
 
         worldPosition = mousePosition;
+    }
+
+    public void PauseGame(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            isPausing = !isPausing;
+        }
     }
 
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
