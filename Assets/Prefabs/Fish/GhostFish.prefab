@@ -110,6 +110,7 @@ MonoBehaviour:
   launchForce: 20
   torqueForce: 20
   burstForceVariation: 0.2
+  currentSpeed: 20
   fishData: {fileID: 11400000, guid: 801f3a541228dc9489e24f5574f88888, type: 2}
 --- !u!50 &427915977335478944
 Rigidbody2D:

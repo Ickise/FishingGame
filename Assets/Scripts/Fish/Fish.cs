@@ -22,13 +22,13 @@ public class Fish : MonoBehaviour, ISubscribers
 
     [SerializeField] private float torqueForce = 20f;
     [SerializeField] private float burstForceVariation = 0.2f;
+    [SerializeField] private float currentSpeed = 20f;
 
     [SerializeField] private FishData fishData;
 
     private bool isCaught;
     private bool isLaunched;
     private bool isSliced;
-    private float currentSpeed = 50f;
     private float direction = 1f;
     private float defaultRotationZ;
 
@@ -63,7 +63,7 @@ public class Fish : MonoBehaviour, ISubscribers
         defaultRotationZ = transform.rotation.eulerAngles.z;
         fishRigidbody2D = GetComponent<Rigidbody2D>();
 
-        fishData.isCollected = false; // ne pas oublier de l'enlever
+        //fishData.isCollected = false; // ne pas oublier de l'enlever
     }
 
     private void Update()
@@ -144,14 +144,12 @@ public class Fish : MonoBehaviour, ISubscribers
         fishRigidbody2D.AddForce(randomForce.normalized * strength, ForceMode2D.Impulse);
         fishRigidbody2D.AddTorque(Random.Range(-torqueForce, torqueForce) * 100);
         transform.SetParent(null);
-        Debug.Log("random force:" + randomForce );
-        Debug.Log("strength:" + strength );
+        Debug.Log("random force:" + randomForce);
+        Debug.Log("strength:" + strength);
         Debug.Log(fishRigidbody2D.isKinematic);
-        Debug.Log("normalized:" + randomForce.normalized );
-        Debug.Log("oui:" + randomForce.normalized * strength );
-        Debug.Log("torque:" + Random.Range(-torqueForce, torqueForce) * 100 );
-
-
+        Debug.Log("normalized:" + randomForce.normalized);
+        Debug.Log("oui:" + randomForce.normalized * strength);
+        Debug.Log("torque:" + Random.Range(-torqueForce, torqueForce) * 100);
     }
 
     private void CheckMouseSlice()

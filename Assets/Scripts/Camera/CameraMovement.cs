@@ -40,11 +40,11 @@ public class CameraMovement : MonoBehaviour, ISubscribers
 
     private void Update()
     {
-        if (isShaking)
-        {
-            CameraShake();
-        }
-        else if (isFollowingHook)
+        /* if (isShaking)
+         {
+             CameraShake();
+         }*/
+        if (isFollowingHook)
         {
             FollowHook();
         }

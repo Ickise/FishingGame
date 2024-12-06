@@ -1451,7 +1451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 519420031}
   hookTransform: {fileID: 1780406736}
-  yPositionOffset: 3
+  yPositionOffset: 7
   newSize: 9
   shakeDuration: 0.2
   shakeMagnitude: 1
@@ -3487,8 +3487,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 193.44916}
+  m_SizeDelta: {x: 0, y: -386.8983}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1270856465
 MonoBehaviour:
@@ -4292,10 +4292,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minXPosition: -8
   maxXPosition: 8
-  descendSpeed: 150
+  descendSpeed: 50
   ascendSpeed: 10
   smoothTime: 0.1
-  transitionDuration: 1
+  transitionDuration: 0.5
   surfaceValue: 0
   maxDepth: -800
 --- !u!4 &1780406736

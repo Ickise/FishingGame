@@ -16,5 +16,5 @@ MonoBehaviour:
   shadowSprite: {fileID: 21300000, guid: c367434c9702d9a43b58e3dadf6e9719, type: 3}
   fishName: Basic Fish
   fishValue: 20
-  requiredSlices: 2
-  isCollected: 1
+  requiredSlices: 1
+  isCollected: 0

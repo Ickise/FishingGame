@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -21,6 +22,11 @@ public class CollectionManager : MonoBehaviour
     private void Awake()
     {
         PreInitialize();
+    }
+
+    private void OnEnable()
+    {
+        RefreshCollection();
     }
 
     private void PreInitialize()
@@ -70,7 +76,7 @@ public class CollectionManager : MonoBehaviour
         }
     }
 
-    public void RefreshCollection()
+    private void RefreshCollection()
     {
         foreach (Transform child in cardParent)
         {
