@@ -37,7 +37,7 @@ public class Fish : MonoBehaviour, ISubscribers
 
     private Rigidbody2D fishRigidbody2D;
 
-    private int currentSlices = 0;
+    private int currentSlices;
     private int numberOfSlice => fishData.RequiredSlices;
 
     private bool isBeingSliced;
@@ -128,7 +128,7 @@ public class Fish : MonoBehaviour, ISubscribers
             float clampedY = Mathf.Clamp(currentPosition.y, minYArea, maxYArea);
             currentPosition = new Vector3(clampedX, clampedY, 0);
         }
-        
+
         transform.position = currentPosition;
     }
 
@@ -168,7 +168,7 @@ public class Fish : MonoBehaviour, ISubscribers
     {
         currentSlices++;
 
-        Debug.Log($"Poisson touché {currentSlices}/{numberOfSlice}");
+        //Debug.Log($"Poisson touché {currentSlices}/{numberOfSlice}");
 
         if (currentSlices >= numberOfSlice)
         {
