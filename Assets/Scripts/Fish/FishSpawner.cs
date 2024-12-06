@@ -15,6 +15,7 @@ public class FishSpawner : MonoBehaviour
     private int fishCount = 10;
 
     [SerializeField] private float maxSpawnY = -1f;
+    [SerializeField] private Transform fishesParent;
 
     private void Start()
     {
@@ -41,7 +42,7 @@ public class FishSpawner : MonoBehaviour
 
             Vector3 spawnPosition = new Vector3(randomX, spawnY, 0f);
 
-            Instantiate(randomFishPrefab, spawnPosition, Quaternion.identity);
+            Instantiate(randomFishPrefab, spawnPosition, Quaternion.identity, fishesParent);
 
             lastSpawnedY = spawnY;
         }
