@@ -195,7 +195,7 @@ public class Fish : MonoBehaviour, ISubscribers
         if (eventActions == EventManager.EventActions.SliceFish)
         {
             ResourceManager.instance.AddMoney(fishData.FishValue);
-            UiManager.instance.UpdatePlayerMoney(fishData.FishValue);
+            UiManager.instance.UpdatePlayerMoney();
             CollectionManager.instance.UnlockFish(fishData);
         }
     }

@@ -42,8 +42,8 @@ public class UiManager : MonoBehaviour
         fishCountText.text = "Fish Count:" + fishList.Count;
     }
     
-    public void UpdatePlayerMoney(int money)
+    public void UpdatePlayerMoney()
     {
-        playerMoneyText.text = money + "€";
+        playerMoneyText.text = ResourceManager.instance.playerMoney + "€";
     }
 }
