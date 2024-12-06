@@ -140,7 +140,7 @@ public class Fish : MonoBehaviour, ISubscribers
         float strength = launchForce + Random.Range(-burstForceVariation, burstForceVariation);
 
         fishRigidbody2D.AddForce(randomForce.normalized * strength, ForceMode2D.Impulse);
-        fishRigidbody2D.AddTorque(Random.Range(-torqueForce, torqueForce));
+        fishRigidbody2D.AddTorque(Random.Range(-torqueForce, torqueForce) * 100);
         transform.SetParent(null);
     }
 
