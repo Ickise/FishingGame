@@ -3,39 +3,54 @@ using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
-   [SerializeField] private GameObject pauseMenu;
-   [SerializeField] private GameObject collectionMenu;
-   [SerializeField] private GameObject gameUi;
+    [Header("Menu GameObjects")] [SerializeField]
+    private GameObject pauseMenu;
 
-   public void QuitGame()
-   {
-      Application.Quit();
-   }
+    [SerializeField] private GameObject collectionMenu;
+    [SerializeField] private GameObject gameUi;
 
-   public void PauseGame()
-   {
-      if (InputManager.instance.isPausing)
-      {
-         pauseMenu.SetActive(true);
-         gameUi.SetActive(false);
-         Time.timeScale = 0;
-      }
-      else
-      {
-         ResetTimeScale();
-         collectionMenu.SetActive(false);
-         pauseMenu.SetActive(false);
-         gameUi.SetActive(true);
-      }
-   }
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
 
-   public void ResetTimeScale()
-   {
-      Time.timeScale = 1;
-   }
+    public void PauseGame(bool isPaused)
+    {
+        if (isPaused)
+        {
+            pauseMenu.SetActive(true);
+            collectionMenu.SetActive(false);
+            gameUi.SetActive(false);
+            Time.timeScale = 0;
+        }
+        else
+        {
+            ResumeGame();
+        }
+    }
 
-   public void ResetGame()
-   {
-      SceneManager.LoadScene("Game");
-   }
+    public void ResumeGame()
+    {
+        pauseMenu.SetActive(false);
+        collectionMenu.SetActive(false);
+        gameUi.SetActive(true);
+        Time.timeScale = 1;
+    }
+
+    public void ResetGame()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ToggleCollectionMenu()
+    {
+        bool isCollectionActive = collectionMenu.activeSelf;
+        collectionMenu.SetActive(!isCollectionActive);
+        pauseMenu.SetActive(isCollectionActive);
+    }
 }

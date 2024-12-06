@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class HookDetection : MonoBehaviour, ISubscribers
 {
-    [SerializeField] private List<Fish> fishes = new List<Fish>();
-
     private Fish fish;
 
     private void OnEnable()
@@ -30,16 +28,8 @@ public class HookDetection : MonoBehaviour, ISubscribers
     {
         if (eventActions == EventManager.EventActions.CaughtFish)
         {
-            fishes.Add(fish);
-            fish.AttachToHook(transform);
-
-            UiManager.instance.UpdateFishCount(fishes.Count);
-        }
-
-        if (eventActions == EventManager.EventActions.SliceFish && data is Fish slicedFish)
-        {
-            fishes.Remove(slicedFish);
-            UiManager.instance.UpdateFishCount(fishes.Count);
+            GameManager.instance.AddFish(fish);
+            fish.AttachToHook(transform); 
         }
     }
 }

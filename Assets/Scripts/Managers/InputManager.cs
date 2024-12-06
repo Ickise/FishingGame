@@ -73,7 +73,8 @@ public class InputManager : MonoBehaviour, ISubscribers
     {
         if (context.started)
         {
-            isPausing = !isPausing;
+            isPausing = !isPausing; 
+            GameManager.instance.PauseGame(isPausing);
         }
     }
 

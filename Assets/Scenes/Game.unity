@@ -2146,6 +2146,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 816594550}
   m_CullTransparentMesh: 1
+--- !u!1 &817191540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 817191541}
+  - component: {fileID: 817191542}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &817191541
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817191540}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1743711487}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &817191542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817191540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d854f5e7737d9f46976350e3ea0a19b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isGameRunning: 0
+  isGamePaused: 0
+  maxFishCaught: 100
+  uiManager: {fileID: 589621911}
+  resourceManager: {fileID: 1413381160}
+  collectionManager: {fileID: 934985783}
+  menuManager: {fileID: 940570121}
+  caughtFishes: []
 --- !u!1 &825863440
 GameObject:
   m_ObjectHideFlags: 0
@@ -3894,6 +3946,7 @@ Transform:
   - {fileID: 940570122}
   - {fileID: 934985782}
   - {fileID: 1413381159}
+  - {fileID: 817191541}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1780406734
@@ -3936,6 +3989,7 @@ MonoBehaviour:
   surfaceValue: 0
   maxDepth: -800
   visual: {fileID: 2101028372}
+  hookCollider2D: {fileID: 1780406739}
 --- !u!4 &1780406736
 Transform:
   m_ObjectHideFlags: 0
@@ -3964,7 +4018,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f073414cd2d1dfa4f9b29e11722ac5ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fishes: []
 --- !u!61 &1780406739
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4224,18 +4277,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: PauseGame
         m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 940570121}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
-        m_MethodName: PauseGame
-        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

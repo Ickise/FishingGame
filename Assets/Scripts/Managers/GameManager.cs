@@ -1,89 +1,109 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
-public class GameManager : MonoBehaviour, ISubscribers
+public class GameManager : MonoBehaviour
 {
-    [SerializeField] private CameraMovement cameraMovement;
-    [SerializeField] private HookMovement hookMovement;
-    [SerializeField] private HookDetection hookDetection;
+    public static GameManager instance;
 
-    private List<Fish> caughtFishes = new List<Fish>();
-    private bool isPhaseSliceActive = false;
+    [Header("Game States")] public bool isGameRunning;
+    public bool isGamePaused;
 
-    private void OnEnable()
+    [Header("Game Settings")] [SerializeField]
+    private int maxFishCaught = 100;
+
+    [Header("Managers")] [SerializeField] private UiManager uiManager;
+    [SerializeField] private ResourceManager resourceManager;
+    [SerializeField] private CollectionManager collectionManager;
+    [SerializeField] private MenuManager menuManager;
+
+    private int fishCaught;
+    [SerializeField] private List<Fish> caughtFishes = new List<Fish>();
+
+    private void Awake()
     {
-        EventManager.instance.Attach(this);
+        PreInitialize();
     }
 
-    private void OnDisable()
+    private void PreInitialize()
     {
-        EventManager.instance.Detach(this);
-    }
-
-    public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
-    {
-        switch (eventActions)
+        if (instance == null)
         {
-            case EventManager.EventActions.CaughtFish:
-                HandleCaughtFish(data as Fish);
-                break;
-
-            case EventManager.EventActions.LaunchFish:
-                StartSlicePhase();
-                break;
-
-            case EventManager.EventActions.SliceFish:
-                HandleSlicedFish(data as Fish);
-                break;
-
-            case EventManager.EventActions.EndSlice:
-                EndSlicePhase();
-                break;
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
         }
     }
 
-    private void HandleCaughtFish(Fish fish)
+    private void Start()
     {
-        if (fish == null) return;
-
-        caughtFishes.Add(fish);
-        fish.AttachToHook(hookDetection.transform);
-
-        UiManager.instance.UpdateFishCount(caughtFishes.Count);
+        InitializeGame();
     }
 
-    private void StartSlicePhase()
+    private void InitializeGame()
     {
-        isPhaseSliceActive = true;
-
-        // cameraMovement.StartSliceCamera();
-    }
-
-    private void HandleSlicedFish(Fish fish)
-    {
-        if (fish == null) return;
-
-        caughtFishes.Remove(fish);
-        UiManager.instance.UpdateFishCount(caughtFishes.Count);
-
-        if (caughtFishes.Count == 0 && isPhaseSliceActive)
-        {
-            EventManager.instance.NotifySubscribers(EventManager.EventActions.EndSlice);
-        }
-    }
-
-    private void EndSlicePhase()
-    {
-        isPhaseSliceActive = false;
-        cameraMovement.ResetCamera();
+        isGameRunning = true;
+        isGamePaused = false;
+        fishCaught = 0;
         caughtFishes.Clear();
+        Time.timeScale = 1f;
 
-        PrepareNewGame();
+        uiManager.UpdateFishCount(fishCaught);
+        uiManager.UpdatePlayerMoney();
     }
 
-    private void PrepareNewGame()
+    public void AddFish(Fish fish)
     {
-        //hookMovement.ResetHook();
-      //  UiManager.instance.ResetGameUI();
+        if (caughtFishes.Contains(fish)) return;
+        caughtFishes.Add(fish);
+        fishCaught++;
+        uiManager.UpdateFishCount(fishCaught);
+    }
+
+    public void RemoveFish(Fish fish)
+    {
+        caughtFishes.Remove(fish);
+        fishCaught--;
+        uiManager.UpdateFishCount(fishCaught);
+    }
+
+    public void AddMoney(int amount)
+    {
+        resourceManager.AddMoney(amount);
+        uiManager.UpdatePlayerMoney();
+    }
+
+    public void UnlockFish(FishData fishData)
+    {
+        collectionManager.UnlockFish(fishData);
+    }
+
+    public void PauseGame(bool isPaused)
+    {
+        if (isPaused)
+        {
+            isGamePaused = true;
+            Time.timeScale = 0f;
+            menuManager.PauseGame(true);
+        }
+        else
+        {
+            isGamePaused = false;
+            Time.timeScale = 1f;
+            menuManager.PauseGame(false);
+        }
+    }
+
+    private void EndGame()
+    {
+        isGameRunning = false;
+        Time.timeScale = 0f;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

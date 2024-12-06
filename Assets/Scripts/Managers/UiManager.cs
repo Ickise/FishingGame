@@ -26,17 +26,6 @@ public class UiManager : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        Initialize();
-    }
-
-    private void Initialize()
-    {
-        fishCountText.text = "Fish Count:";
-        playerMoneyText.text = "0€";
-    }
-
     public void UpdateFishCount(int fishListCount)
     {
         fishCountText.text = "Fish Count:" + fishListCount;

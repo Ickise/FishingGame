@@ -15,6 +15,8 @@ public class HookMovement : MonoBehaviour, ISubscribers
 
     [SerializeField] private GameObject visual;
     
+    [SerializeField] private Collider2D hookCollider2D;
+    
     private Vector3 velocity;
     private float currentSpeed;
     private float transitionTimer = 0f;
@@ -122,6 +124,7 @@ public class HookMovement : MonoBehaviour, ISubscribers
     {
         hasLaunched = true;
         EventManager.instance.NotifySubscribers(EventManager.EventActions.LaunchFish);
+        hookCollider2D.enabled = false;
         visual.SetActive(false);
         enabled = false;
     }

@@ -181,11 +181,6 @@ public class Fish : MonoBehaviour, ISubscribers
         isBeingSliced = true;
     }
 
-    private void DestroyFish()
-    {
-        EventManager.instance.NotifySubscribers(EventManager.EventActions.SliceFish, this);
-        Destroy(gameObject);
-    }
 
     private void CheckOutOfBoundsWithMargin()
     {
@@ -195,6 +190,13 @@ public class Fish : MonoBehaviour, ISubscribers
         }
     }
 
+    private void DestroyFish()
+    {
+        GameManager.instance.RemoveFish(this);
+        EventManager.instance.NotifySubscribers(EventManager.EventActions.SliceFish, this);
+        Destroy(gameObject);
+    }
+
     public void UpdateSubscriber(EventManager.EventActions eventActions, object data)
     {
         if (eventActions == EventManager.EventActions.LaunchFish && isCaught)
@@ -202,12 +204,10 @@ public class Fish : MonoBehaviour, ISubscribers
             isLaunched = true;
             LaunchFish();
         }
-
         if (eventActions == EventManager.EventActions.SliceFish && isSliced)
         {
-            ResourceManager.instance.AddMoney(fishData.FishValue);
-            UiManager.instance.UpdatePlayerMoney();
-            CollectionManager.instance.UnlockFish(fishData);
+            GameManager.instance.AddMoney(fishData.FishValue);
+            GameManager.instance.UnlockFish(fishData);
         }
     }
 }
