@@ -35,10 +35,5 @@ public class HookDetection : MonoBehaviour, ISubscribers
 
             UiManager.instance.UpdateFishCount(fishes);
         }
-
-        if (eventActions == EventManager.EventActions.LaunchFish)
-        {
-            // fishes.Clear();
-        }
     }
 }

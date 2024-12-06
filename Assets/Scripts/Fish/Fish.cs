@@ -111,6 +111,7 @@ public class Fish : MonoBehaviour, ISubscribers
         );
 
         currentPosition = Vector3.SmoothDamp(currentPosition, targetPosition, ref velocity, smoothTime);
+        transform.eulerAngles = new Vector3(0f, direction == 1 ? 180f : 0f, 0f);
         transform.position = currentPosition;
     }
 

@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   swingSpeed: 100
-  yOffsetAttach: -0.1
+  yOffsetAttach: -0.5
   maxSwingAmount: 100
   smoothTime: 0.1
   minXArea: -8
